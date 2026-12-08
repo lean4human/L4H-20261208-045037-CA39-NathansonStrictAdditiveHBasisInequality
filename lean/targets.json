@@ -24,6 +24,30 @@
           "value": "此题比较起点为零的最长覆盖区间。允许一个生成元为负时，区间是否必然短于相同基数下的非负最优区间？严格不等式区分了严格损失与达到同一端点两种情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes h=2, k=2 and endpoint zero. The proposition applies only when zero is covered.",
+        "correspondence": {
+          "conclusion": "The signed set's endpoint is strictly less than the largest nonnegative endpoint for the same h and k.",
+          "correspondence": "Pointwise nsmul encodes the sumset, natural indices encode the integer interval from zero, and cardinality bounds both sets of endpoints. The corrected English and Chinese statements and the Lean expression give the same strict inequality.",
+          "definitions": "The h-fold sumset uses exactly h elements with repetition. Each endpoint is a maximum of covered natural endpoints.",
+          "hypotheses": "Both h and k are at least two. A is a k-element integer set, its minimum is negative, and zero is in hA so ℓ_h is defined.",
+          "reviewer": "site-review-vNB7BfZc-VBUr0IkwQegrgdrCx--IMxeOnYaIVdsduU",
+          "scope": "The complete Part 12(2), over all admissible parameters and integer sets.",
+          "source_statement": "arXiv:2605.26425v3, §3 Problem 12(2), p. 9, with §2 equation (1) and §3's nonnegative extremum."
+        },
+        "dependencies": "Mathlib pointwise finset addition and the order on ℕ. The paper defines the two endpoint quantities directly.",
+        "domains": "Lean quantifies natural h and k with lower bounds two, Finset ℤ for signed sets and Finset ℕ for nonnegative sets.",
+        "evidence": {
+          "audit_sha256": "ba3801386e76cefa4d41dd143d53922727d635c9567dd6c3a047b89b5b12ad0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1edd3adf5f8ab5f85d28c85ae6461d38987dd02d479eebcd978d264b610a5bd3"
+        },
+        "nonvacuity": "At h=2 and k=3, A={−1,1,2} satisfies the hypotheses and produces equality. A k-set containing zero gives a nonempty nonnegative endpoint set for each permitted k.",
+        "preparer": "site-publication-8eaa37b7af9d228f62268c8813b8f78691c49793",
+        "reviewer": "site-review-vNB7BfZc-VBUr0IkwQegrgdrCx--IMxeOnYaIVdsduU",
+        "source_sha256": "7f2fb494a77b3a75e560644fc0e131c46c047e32fec191ed3563b15a4b9c0970",
+        "target_digest": "fd7adfd1baaa072a4e61a65ba4551ef16d3acd0309eff7646ab6976617f68ac7"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "8eaa37b7af9d228f62268c8813b8f78691c49793",
         "sha256": "7f2fb494a77b3a75e560644fc0e131c46c047e32fec191ed3563b15a4b9c0970"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd7adfd1baaa072a4e61a65ba4551ef16d3acd0309eff7646ab6976617f68ac7"
     }
   }
