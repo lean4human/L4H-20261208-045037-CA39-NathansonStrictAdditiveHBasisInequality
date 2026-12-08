@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that every $k$-element set $A\\subseteq\\mathbb Z$ with $\\min A<0$",
+      "id": "quantifiers-and-sign",
+      "lean_fragment": "∀ h k : ℕ, 2 ≤ h → 2 ≤ k → ∀ A : Finset ℤ, A.card = k →\n    (∃ a ∈ A, a < 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $0\\in hA$, write $\\ell_h(A)$ for the greatest integer $n\\ge 0$ such that $\\{0,1,\\ldots,n\\}\\subseteq hA$.",
+      "id": "signed-endpoint",
+      "lean_fragment": "sSup {n : ℕ | ∀ i : ℕ, i ≤ n → ((i : ℤ) ∈ h • A)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n_h^\\flat(k)$ be the greatest such endpoint attainable by a $k$-element set of nonnegative integers.",
+      "id": "nonnegative-maximum",
+      "lean_fragment": "sSup {n : ℕ | ∃ B : Finset ℕ, B.card = k ∧ ∀ i : ℕ, i ≤ n → i ∈ h • B}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ell_h(A)<n_h^\\flat(k)",
+      "id": "strict-comparison",
+      "lean_fragment": "nathansonSegmentLength h A < nathansonNonnegativeMaximum h k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8eaa37b7af9d228f62268c8813b8f78691c49793",
+  "reading": {
+    "en": {
+      "contribution": "The target records the strict comparison for all admissible sets and all h and k at least two.",
+      "credit": "Melvyn B. Nathanson posed the question in v1 Problem 5(2), v2 Problem 7(2) and v3 Problem 12(2). The v3 reflection example supplies the signed set and its sumset. Alter and Barnett, p. 209 (1980), report Henrici's signed witness and the relevant nonnegative optimum. Van Doorn, Monticone and Nathanson, arXiv:2610.19470v2 Theorem 4.2, give the three-element equality case, with AI usage recorded in §6. TrureTuring PR #8561 supplies the reusable Lean refutation.",
+      "motivation": "The source asks whether a negative generator forces a strictly shorter covered interval starting at zero.",
+      "statement": "Let $h\\ge 2$ and $k\\ge 2$ be integers. For a finite set $A\\subseteq\\mathbb Z$, let $hA$ be the set of sums of exactly $h$ elements of $A$, with repetitions allowed. If $0\\in hA$, write $\\ell_h(A)$ for the greatest integer $n\\ge 0$ such that $\\{0,1,\\ldots,n\\}\\subseteq hA$. Let $n_h^\\flat(k)$ be the greatest such endpoint attainable by a $k$-element set of nonnegative integers.\n\nIs it true that every $k$-element set $A\\subseteq\\mathbb Z$ with $\\min A<0$ and $0\\in hA$ satisfies\n$$\n\\ell_h(A)<n_h^\\flat(k)\n$$\nfor every $h\\ge 2$ and $k\\ge 2$?",
+      "title": "Nathanson Problem 12(2) on the strict inequality for additive h-bases with negative elements"
+    },
+    "zh": {
+      "contribution": "冻结目标保留所有合条件的整数集、参数的下界和严格不等式。",
+      "credit": "Melvyn B. Nathanson 在初版题 5(2)、第二版题 7(2) 和第三版题 12(2) 提出此问。第三版的反射例给出含负元的集合及其和集。Alter 与 Barnett（1980）第 209 页报告 Henrici 的含负元见证和相关非负极值。Van Doorn、Monticone 与 Nathanson 的 arXiv:2610.19470v2 定理 4.2 给出三元集合的等号情形，第 6 节说明 Aristotle 的使用。Lean 反证见 TrureTuring PR #8561。",
+      "motivation": "原题询问含有负生成元时，从零开始的最长覆盖区间是否必然严格缩短。",
+      "statement": "设 $h\\ge 2$、$k\\ge 2$ 为整数。对有限集 $A\\subseteq\\mathbb Z$，令 $hA$ 为从 $A$ 中取恰好 $h$ 个元素所得的和的集合，允许重复取同一元素。若 $0\\in hA$，记 $\\ell_h(A)$ 为满足 $\\{0,1,\\ldots,n\\}\\subseteq hA$ 的最大非负整数 $n$。记 $n_h^\\flat(k)$ 为由恰有 $k$ 个元素的非负整数集所能达到的最大此类端点。\n\n对所有 $h\\ge 2$ 和 $k\\ge 2$，每个满足 $\\min A<0$ 且 $0\\in hA$ 的 $k$ 元整数集 $A$ 是否都满足\n$$\n\\ell_h(A)<n_h^\\flat(k)\n$$\n？",
+      "title": "Nathanson 题 12(2) 关于含负元素的加性 h 基的严格不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045037-CA39-NathansonStrictAdditiveHBasisInequality",
+  "review_scope": {
+    "boundary_cases": "The domain includes h=2, k=2 and endpoint zero. The proposition applies only when zero is covered.",
+    "correspondence": {
+      "conclusion": "The signed set's endpoint is strictly less than the largest nonnegative endpoint for the same h and k.",
+      "correspondence": "Pointwise nsmul encodes the sumset, natural indices encode the integer interval from zero, and cardinality bounds both sets of endpoints. The corrected English and Chinese statements and the Lean expression give the same strict inequality.",
+      "definitions": "The h-fold sumset uses exactly h elements with repetition. Each endpoint is a maximum of covered natural endpoints.",
+      "hypotheses": "Both h and k are at least two. A is a k-element integer set, its minimum is negative, and zero is in hA so ℓ_h is defined.",
+      "reviewer": "site-review-vNB7BfZc-VBUr0IkwQegrgdrCx--IMxeOnYaIVdsduU",
+      "scope": "The complete Part 12(2), over all admissible parameters and integer sets.",
+      "source_statement": "arXiv:2605.26425v3, §3 Problem 12(2), p. 9, with §2 equation (1) and §3's nonnegative extremum."
+    },
+    "dependencies": "Mathlib pointwise finset addition and the order on ℕ. The paper defines the two endpoint quantities directly.",
+    "domains": "Lean quantifies natural h and k with lower bounds two, Finset ℤ for signed sets and Finset ℕ for nonnegative sets.",
+    "nonvacuity": "At h=2 and k=3, A={−1,1,2} satisfies the hypotheses and produces equality. A k-set containing zero gives a nonempty nonnegative endpoint set for each permitted k.",
+    "preparer": "site-publication-8eaa37b7af9d228f62268c8813b8f78691c49793",
+    "reviewer": "site-review-vNB7BfZc-VBUr0IkwQegrgdrCx--IMxeOnYaIVdsduU",
+    "source_sha256": "7f2fb494a77b3a75e560644fc0e131c46c047e32fec191ed3563b15a4b9c0970",
+    "target_digest": "fd7adfd1baaa072a4e61a65ba4551ef16d3acd0309eff7646ab6976617f68ac7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "§3, Problem 12(2), p. 9. See §2, equation (1), p. 2, and §3, definition of the nonnegative maximum, pp. 7–8.",
+    "path": "README.md",
+    "prior_credit": "Nathanson poses the question as Problem 5(2) in v1, Problem 7(2) in v2, and Problem 12(2) in v3. The v3 reflection example gives the signed set {−1, 1, 2} and its double sumset. Alter and Barnett (1980, p. 209, Table 1 and the paragraph on Henrici) report data that already imply a counterexample at h = 2 and k = 11. Henrici’s signed set covers through 48, and the nonnegative maximum is 46 after adjoining zero to ten positive denominations. The nonnegative endpoint 4 also follows from Stöhr’s three-element formula (Theorem 1.1 in the follow-up). Van Doorn, Monticone, and Nathanson (arXiv:2610.19470v2, Theorem 4.2) give the equality witness {−1, 1, 2} at h = 2 in their three-element case. They report that Van Doorn and Monticone obtained the original three-element comparison proofs using Harmonic’s Aristotle, and Nathanson wrote the revised proofs (§6). TrureTuring PR #8561 records the Lean refutation by the same equality witness. The cited fixed revision supplies the reusable Lean statement.",
+    "revision": "8eaa37b7af9d228f62268c8813b8f78691c49793",
+    "sha256": "7f2fb494a77b3a75e560644fc0e131c46c047e32fec191ed3563b15a4b9c0970"
+  },
+  "source_digest": "7f2fb494a77b3a75e560644fc0e131c46c047e32fec191ed3563b15a4b9c0970",
+  "sources": {
+    "README.md": {
+      "sha256": "7f2fb494a77b3a75e560644fc0e131c46c047e32fec191ed3563b15a4b9c0970"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Order.Lattice.Nat\n\nopen scoped Pointwise\n\n/-- The largest endpoint of an initial segment contained in the h-fold sumset.\nThe proposition uses this quantity only when the sumset contains zero. -/\nnoncomputable def nathansonSegmentLength (h : ℕ) (A : Finset ℤ) : ℕ :=\n  sSup {n : ℕ | ∀ i : ℕ, i ≤ n → ((i : ℤ) ∈ h • A)}\n\n/-- The largest endpoint attainable by a k-element set of nonnegative integers. -/\nnoncomputable def nathansonNonnegativeMaximum (h k : ℕ) : ℕ :=\n  sSup {n : ℕ | ∃ B : Finset ℕ, B.card = k ∧ ∀ i : ℕ, i ≤ n → i ∈ h • B}\n\n/-- Nathanson, arXiv:2605.26425v3, Problem 12(2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ h k : ℕ, 2 ≤ h → 2 ≤ k → ∀ A : Finset ℤ, A.card = k →\n    (∃ a ∈ A, a < 0) → (0 : ℤ) ∈ h • A →\n      nathansonSegmentLength h A < nathansonNonnegativeMaximum h k\n",
+    "state": "preparing",
+    "target_digest": "fd7adfd1baaa072a4e61a65ba4551ef16d3acd0309eff7646ab6976617f68ac7"
+  },
+  "target_id": "proposition"
+}
