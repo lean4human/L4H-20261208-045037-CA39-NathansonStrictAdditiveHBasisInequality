@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bounds include h=2 and k=2.",
+      "clause": "quantifiers-and-sign",
+      "conclusion": "The complete signed-set quantifier and its hypotheses are retained.",
+      "definitions": "Finset ℤ represents finite integer sets. Once the set is nonempty, some member is negative exactly when the minimum is negative.",
+      "dependencies": "Mathlib pointwise Finset addition and the natural-number order.",
+      "hypotheses": "A.card = k and k≥2 ensure the set is nonempty.",
+      "nonvacuity": "At h=2, k=3 the set {−1,1,2} has a negative member and meets the size condition.",
+      "quantifiers": "The source ranges over all h,k≥2 and every k-element set of integers.",
+      "scope_and_credit": "Melvyn B. Nathanson, arXiv:2605.26425v3, §2 equation (1) and §3 Problem 12(2). The full strict comparison is captured.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If zero is covered and one is missing, the endpoint is zero.",
+      "clause": "signed-endpoint",
+      "conclusion": "The natural supremum equals the source maximum since the endpoint set is nonempty and bounded.",
+      "definitions": "Pointwise nsmul gives the sumset with exactly h summands, with repetition. Natural i is cast to ℤ for the signed sumset.",
+      "dependencies": "Mathlib pointwise Finset addition and the natural-number order.",
+      "hypotheses": "The proposition explicitly requires (0 : ℤ) ∈ h • A before using the endpoint.",
+      "nonvacuity": "Zero coverage guarantees a candidate, and at most k^h ordered h-tuples bound n+1.",
+      "quantifiers": "Coverage checks each i from zero to n, including both endpoints.",
+      "scope_and_credit": "Melvyn B. Nathanson, arXiv:2605.26425v3, §2 equation (1) and §3 Problem 12(2). The full strict comparison is captured.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is a permissible generator and a permissible endpoint.",
+      "clause": "nonnegative-maximum",
+      "conclusion": "The nonempty bounded endpoint set has a largest element in ℕ.",
+      "definitions": "Finset ℕ covers every candidate set in the paper. The supremum ranges over all attainable endpoints.",
+      "dependencies": "Mathlib pointwise Finset addition and the natural-number order.",
+      "hypotheses": "The candidate set has cardinality k, and coverage implies zero in the sumset.",
+      "nonvacuity": "Any k-element set containing zero attains endpoint at least zero. Uniformly n+1≤k^h.",
+      "quantifiers": "A natural endpoint is eligible when some k-element nonnegative set covers every i through that endpoint.",
+      "scope_and_credit": "Melvyn B. Nathanson, arXiv:2605.26425v3, §2 equation (1) and §3 Problem 12(2). The full strict comparison is captured.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Part 12(1) asks for a weak inequality. The fixed comparison is strict.",
+      "clause": "strict-comparison",
+      "conclusion": "Problem 12(2) asks for strict inequality, which equality at any admissible instance refutes.",
+      "definitions": "Both sides are endpoints of initial integer intervals starting at zero.",
+      "dependencies": "Mathlib pointwise Finset addition and the natural-number order.",
+      "hypotheses": "Cardinality, negative minimum and zero coverage retain their force.",
+      "nonvacuity": "At h=2, k=3, A={−1,1,2} has endpoint 4, which is also the nonnegative optimum.",
+      "quantifiers": "Both sides have the same h and k for every admissible A.",
+      "scope_and_credit": "Melvyn B. Nathanson, arXiv:2605.26425v3, §2 equation (1) and §3 Problem 12(2). The full strict comparison is captured.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1edd3adf5f8ab5f85d28c85ae6461d38987dd02d479eebcd978d264b610a5bd3",
+  "repository": "lean4human/L4H-20261208-045037-CA39-NathansonStrictAdditiveHBasisInequality",
+  "reviewer_operation": "site-review-vNB7BfZc-VBUr0IkwQegrgdrCx--IMxeOnYaIVdsduU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared arXiv:2605.26425v3 Problem 12(2), its lead-in and the definitions in §§2–3 with both languages of the corrected manuscript and the frozen Lean file. The zero-coverage hypothesis comes from the domain of ℓ_h. Both Lean suprema are nonempty bounded natural sets of attainable endpoints, so they give exactly the two source maxima. The full universal quantification and strict comparison agree. The new Lean file is byte-identical to the previously checked target.",
+  "source_digest": "7f2fb494a77b3a75e560644fc0e131c46c047e32fec191ed3563b15a4b9c0970",
+  "target_id": "proposition"
+}
